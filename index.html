@@ -1,911 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Crazy Journey | Happy Anniversary</title>
-    <style>
-        /* --- THE TECHY ROMANCE THEME --- */
-        :root {
-            --primary: #e63946;   /* Deep Red */
-            --bg: #fff0f3;        /* Very Pale Pink */
-            --text: #1d3557;      /* Navy Blue */
-            --card-bg: #ffffff;   /* White */
-            --accent: #457b9d;    /* Soft Blue for accents */
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* LANGUAGE TOGGLE BUTTON */
-        .lang-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: bold;
-            z-index: 1000;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            transition: transform 0.2s, background-color 0.2s;
-        }
-
-        .lang-btn:hover {
-            transform: scale(1.05);
-            background-color: #c9182b;
-        }
-
-        /* HEADER SECTION */
-        header {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
-            padding: 100px 20px 60px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 2.5rem;
-            color: #d63384;
-            font-weight: 800;
-            line-height: 1.2;
-        }
-
-        header p {
-            font-size: 1.1rem;
-            color: #444;
-            margin-top: 15px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* TIMELINE STRUCTURE */
-        .timeline {
-            position: relative;
-            max-width: 900px;
-            margin: 50px auto;
-            padding: 0 20px;
-        }
-
-        .timeline::after {
-            content: '';
-            position: absolute;
-            width: 4px;
-            background-color: var(--primary);
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            margin-left: -2px;
-            border-radius: 2px;
-        }
-
-        .container {
-            padding: 10px 40px;
-            position: relative;
-            background-color: inherit;
-            width: 50%;
-            box-sizing: border-box;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-
-        .container.show { opacity: 1; transform: translateY(0); }
-        .left { left: 0; }
-        .right { left: 50%; }
-
-        /* The Heart Icon on the timeline */
-        .container::after {
-            content: '❤';
-            position: absolute;
-            width: 34px;
-            height: 34px;
-            right: -19px;
-            background-color: var(--card-bg);
-            border: 4px solid var(--primary);
-            top: 20px;
-            border-radius: 50%;
-            z-index: 10;
-            text-align: center;
-            line-height: 32px;
-            font-size: 14px;
-            color: var(--primary);
-            box-shadow: 0 0 10px rgba(0,0,0,0.2);
-        }
-
-        .right::after { left: -19px; }
-
-        .content {
-            padding: 25px;
-            background-color: var(--card-bg);
-            position: relative;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            border-bottom: 4px solid var(--primary); /* Nice accent */
-        }
-
-        .date {
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 5px;
-            display: inline-block;
-            background: #ffebeb;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-        }
-
-        h2 { 
-            margin-top: 10px; 
-            font-size: 1.5rem; 
-            color: var(--text);
-            margin-bottom: 10px;
-        }
-
-        .memory-photo {
-            width: 100%;
-            height: auto;
-            border-radius: 10px;
-            margin-top: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .memory-photo:hover { transform: scale(1.02); }
-
-        footer { text-align: center; padding: 50px 20px; font-size: 0.9rem; color: #777; background: #fff; margin-top: 50px;}
-
-        /* MOBILE RESPONSIVENESS */
-        @media screen and (max-width: 600px) {
-            .timeline::after { left: 31px; }
-            .container { width: 100%; padding-left: 70px; padding-right: 25px; }
-            .left::after, .right::after { left: 13px; }
-            .right { left: 0%; }
-            h1 { font-size: 1.8rem; }
-            h2 { font-size: 1.3rem; }
-        }
-    </style>
-</head>
-<body>
-
-<button class="lang-btn" onclick="toggleLanguage()">हिंदी में पढ़ें</button>
-
-<header id="hero">
-    <div class="hero-content">
-        <h1 class="translatable" 
-            data-en="Not Just A Love Story... It’s Our Beautiful Chaos!" 
-            data-hi="सिर्फ एक लव स्टोरी नहीं... यह हमारी 'पागलपंती' है!">
-            Not Just A Love Story... It’s Our Beautiful Chaos!
-        </h1>
-        
-        <p class="translatable" 
-           data-en="Welcome to the digital evidence of our survival! From romantic dates to silly fights, and from being a couple to becoming parents of Daksh—this isn't a perfect movie, it's our raw, unfiltered reality. Scroll down to see how we survived the madness!" 
-           data-hi="हमारी 'सर्वाइवल' कहानी में आपका स्वागत है! रोमांटिक डेट्स से लेकर फालतू झगड़ों तक, और एक कपल से दक्ष के माता-पिता बनने तक—यह कोई फिल्म नहीं, हमारी असली दुनिया है। नीचे स्क्रॉल करें और देखें हमारी पागलपंती!">
-           Welcome to the digital evidence of our survival! From romantic dates to silly fights, and from being a couple to becoming parents of Daksh—this isn't a perfect movie, it's our raw, unfiltered reality. Scroll down to see how we survived the madness!
-        </p>
-    </div>
-</header>
-
-<div class="timeline">
-    
-    <div class="container left">
-        <div class="content">
-            <span class="date">04/08/2024</span>
-            <h2 class="translatable" 
-                data-en="The Interview Round (Marriage Edition)" 
-                data-hi="जब मेरा 'फाइनल इंटरव्यू' हुआ">
-                The Interview Round (Marriage Edition)
-            </h2>
-            <p class="translatable" 
-               data-en="Remember when your Mama and Brother showed up at my house? I was sweating more than a MacBook running 50 Chrome tabs. They were there to finalize the deal, and honestly, I felt like I was being interviewed for a CEO position with no resume. Luckily, they liked the 'product,' and the merger was approved!" 
-               data-hi="याद है वो दिन जब तुम्हारे मामा और भाई मेरे घर 'चेकिंग' के लिए आए थे? मुझे तो लग रहा था जैसे ऑफिस में कोई भारी ऑडिट चल रहा हो। सबको चाय-नाश्ता ऐसे खिला रहा था जैसे मेरा प्रमोशन उन्हीं के हाथ में हो। शुक्र है उन्होंने मुझे रिजेक्ट नहीं किया, वरना आज ये वेबसाइट कौन बना रहा होता? रिश्ते की 'डिलीवरी' उसी दिन पक्की हो गई थी!">
-               Remember when your Mama and Brother showed up at my house? I was sweating more than a MacBook running 50 Chrome tabs. They were there to finalize the deal, and honestly, I felt like I was being interviewed for a CEO position with no resume. Luckily, they liked the 'product,' and the merger was approved!
-            </p>
-            <img src="img1.jpg" alt="Early days" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">06/10/2024</span>
-            <h2 class="translatable" data-en="Love at First Sight (Or Blind Luck?)" data-hi="अंधेरे में तीर और पहली नज़र">Love at First Sight (Or Blind Luck?)</h2>
-            <p class="translatable" 
-               data-en="I had never seen you before, not even in a photo. It was a complete blind date! But when I finally saw you, I was genuinely stunned. I forgot everything I had planned to say." 
-               data-hi="न फोटो देखी थी, न चेहरा पता था—एकदम 'अंधेरे में तीर' चलाने जैसा था! पर जैसे ही तुम्हें देखा, भाई साहब, मेरी तो बोलती ही बंद हो गई। मन में लड्डू फूटा, वो भी बड़े वाला! सोचा नहीं था कि मेरी किस्मत इतनी अच्छी होगी।">
-               I had never seen you before, not even in a photo. It was a complete blind date! But when I finally saw you, I was genuinely stunned. I forgot everything I had planned to say.
-            </p>
-            <img src="img2.jpg" alt="Wedding Day" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">06/10/2024</span>
-            <h2 class="translatable" data-en="The Public Roast Ritual" data-hi="तमाशा और तुम्हारी हंसी">The Public Roast Ritual</h2>
-            <p class="translatable" 
-               data-en="Then came the ritual in the public park. Everyone was staring at us like a free show was going on. I was feeling so awkward doing those rituals, but look at this photo—you were busy laughing and enjoying my struggle!" 
-               data-hi="फिर आई वो पार्क वाली रस्म। भाई, पूरा मोहल्ला हमें ऐसे घूर रहा था जैसे फ्री का सर्कस चल रहा हो। मैं शर्म के मारे लाल हो रहा था, रस्में कर-कर के पसीना आ गया, और यहाँ मैडम को देखो! (फोटो देखो जरा) तुम कैसे मजे ले-ले कर हंस रही थीं। मेरी हालत पतली थी और तुम फुल एंजॉय कर रही थीं!">
-               Then came the ritual in the public park. Everyone was staring at us like a free show was going on. I was feeling so awkward doing those rituals, but look at this photo—you were busy laughing and enjoying my struggle!
-            </p>
-            <img src="img3.png" alt="Our Son" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">07/02/2025</span>
-            <h2 class="translatable" data-en="Fashionably Late (or just Traffic?)" data-hi="ट्रैफिक, थकान और बाहुबली एंट्री">Fashionably Late (or just Traffic?)</h2>
-            <p class="translatable" 
-               data-en="Finally, the big day came. But of course, I got stuck in traffic for 4 hours! I was completely exhausted by the time we reached. But then, your brother Sonu became the MVP. He lifted me onto his shoulders and carried me all the way to the hall. Wow, what an entry!" 
-               data-hi="लो जी, शादी का दिन आया और साथ में लाया 4 घंटे का ट्रैफिक जाम! भाई, बारात थी या कोई 'लॉन्ग ड्राइव', पता ही नहीं चला। मैं थक के चूर हो गया था, शेरवानी में दम घुट रहा था। लेकिन जैसे ही पहुंचे, तुम्हारे भाई सोनू ने जो एंट्री दी! सीधा मुझे कंधों पर उठा लिया और हॉल तक ले गया। सारी थकान उड़ गई—असली 'बाहुबली' वाली फीलिंग आ गई भाई!">
-               Finally, the big day came. But of course, I got stuck in traffic for 4 hours! I was completely exhausted by the time we reached. But then, your brother Sonu became the MVP. He lifted me onto his shoulders and carried me all the way to the hall. Wow, what an entry!
-            </p>
-            <img src="img4.JPG" alt="Wedding Entry" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">07/02/2025</span>
-            <h2 class="translatable" data-en="Mom's 'No Returns' Policy" data-hi="सासू माँ की 'आजादी' वाली खुशी">Mom's 'No Returns' Policy</h2>
-            <p class="translatable" 
-               data-en="And here is your favorite moment—your Mom performing the 'Parchhan' ritual on me. It was a very emotional moment for her. But honestly? I think she was secretly happy. She was probably thinking, 'Thank God! Finally, someone else is taking this trouble (musibat) away from my house!'" 
-               data-hi="और ये रहा आपका सबसे फेवरेट मोमेंट—मम्मी जी मेरा 'परछन' करते हुए। बहुत इमोशनल सीन था भाई। लेकिन जरा उनके चेहरे की चमक देखो... मुझे पक्का यकीन है वो मन ही मन सोच रही थीं—'चलो भैया! बला टली! अब मेरी ये 'मुसीबत' किसी और के सिर। अब घर में शांति रहेगी!' (मजाक कर रहा हूँ, बेलन मत उठाना!)">
-               And here is your favorite moment—your Mom performing the 'Parchhan' ritual on me. It was a very emotional moment for her. But honestly? I think she was secretly happy. She was probably thinking, 'Thank God! Finally, someone else is taking this trouble (musibat) away from my house!'
-            </p>
-            <img src="img5.jpg" alt="Parchhan Ritual" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">07/02/2025</span>
-            <h2 class="translatable" data-en="Earthquake or Nervousness?" data-hi="स्टेज हिला पर इज्जत प्यारी है">Earthquake or Nervousness?</h2>
-            <p class="translatable" 
-               data-en="And this is our Varmala moment. Do you remember how the stage suddenly shook? You grabbed my hand instantly. I thought it was out of love, but then you whispered: 'Don't fall! Don't fall! It will be so embarrassing!' I still laugh thinking about it—you were more worried about the reputation than my bones!" 
-               data-hi="और ये हमारा वरमाला का सीन। याद है स्टेज कैसे अचानक हिल गया था? लगा जैसे भूकंप आ गया हो! तुमने झट से मेरा हाथ पकड़ा... मुझे लगा प्यार उमड़ आया है। पर नहीं! तुम धीरे से बोलीं—'गिरना मत! गिरना मत! बेइज्जती हो जाएगी!' मतलब हद है यार... मेरी टांग टूटे तो टूटे, पर इज्जत नहीं जानी चाहिए? आज भी वो बात याद आती है तो हंसी नहीं रुकती।">
-               And this is our Varmala moment. Do you remember how the stage suddenly shook? You grabbed my hand instantly. I thought it was out of love, but then you whispered: 'Don't fall! Don't fall! It will be so embarrassing!' I still laugh thinking about it—you were more worried about the reputation than my bones!
-            </p>
-            <img src="img6.JPG" alt="Varmala Stage" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">07/02/2025</span>
-            <h2 class="translatable" data-en="Wardrobe Malfunction: Groom Edition" data-hi="मेरे सेहरे की 'गद्दारी'">Wardrobe Malfunction: Groom Edition</h2>
-            <p class="translatable" 
-               data-en="And finally, the Mandap scene. I don't know what was wrong with my Sehra, but it refused to stay on my head! It kept falling off again and again. Hats off to your Mami Ji—she had to stand there holding it for so long like a human statue." 
-               data-hi="और ये मंडप का सीन... भाई मेरा सेहरा तो अलग ही मूड में था, टिक ही नहीं रहा था! बार-बार लुढ़क रहा था। तुम्हारी मामी जी को सलाम है—बेचारी को कितनी देर तक 'स्टैच्यू' बनके उसे पकड़ के खड़ा रहना पड़ा। आधा मंडप तो उन्होंने ही संभाला है!" >
-               And finally, the Mandap scene. I don't know what was wrong with my Sehra, but it refused to stay on my head! It kept falling off again and again. Hats off to your Mami Ji—she had to stand there holding it for so long like a human statue.
-            </p>
-            <img src="img7.jpg" alt="Sehra Malfunction" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">07/02/2025</span>
-            <h2 class="translatable" data-en="The 'Vidaai' Rehearsal (Innocent Face)" data-hi="हाय! कितनी मासूम (सिर्फ फोटो में)">The 'Vidaai' Rehearsal (Innocent Face)</h2>
-            <p class="translatable" 
-               data-en="And finally, the Pheras. Look at my wife crying! Aww, just look at how innocent she looks here. It's such a sweet photo—I genuinely melted seeing this face." 
-               data-hi="और आखिरकार... फेरों का वक्त और मेरी बीवी के आंसू। हाय! जरा देखो तो फोटो में कितनी मासूम लग रही हो। एकदम भोली-भाली गाय! इस चेहरे को देख के तो मैं भी पिघल गया था। (पर मुझे क्या पता था कि असली 'बॉस' तो अब घर आ रही है!)">
-               And finally, the Pheras. Look at my wife crying! Aww, just look at how innocent she looks here. It's such a sweet photo—I genuinely melted seeing this face.
-            </p>
-            <img src="img8.jpg" alt="Pheras Crying" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">07/02/2025</span>
-            <h2 class="translatable" data-en="Just Us (And Photoshop Magic)" data-hi="सिर्फ हम (और मेरी एडिटिंग)">Just Us (And Photoshop Magic)</h2>
-            <p class="translatable" 
-               data-en="Finally, we were married! Do you remember this original photo? Your Mami Ji was right behind us, staring at us so strangely! Hahaha. Don't worry, I used my skills to edit her out. Now, in this frame, it's just you and me—exactly how it should be." 
-               data-hi="लो जी, आखिरकार हो गई हमारी शादी! ये फोटो याद है? इसके ओरिजिनल वर्जन में पीछे तुम्हारी मामी जी खड़ी थीं और हमें कैसे घूर रही थीं! हाहाहा! टेंशन मत लो, मैंने अपनी 'Techy' स्किल्स लगाकर उन्हें एडिट करके हटा दिया है। अब इस फ्रेम में सिर्फ हम हैं—बिल्कुल वैसे ही जैसे होना चाहिए।" >
-               Finally, we were married! Do you remember this original photo? Your Mami Ji was right behind us, staring at us so strangely! Hahaha. Don't worry, I used my skills to edit her out. Now, in this frame, it's just you and me—exactly how it should be.
-            </p>
-            <img src="img9.jpg" alt="Just Married Edited" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">07/02/2025</span>
-            <h2 class="translatable" data-en="The 'No Crying' Clause" data-hi="बिना आंसुओं वाली विदाई">The 'No Crying' Clause</h2>
-            <p class="translatable" 
-               data-en="Finally, we left for home. I remember this clearly—you didn't cry at all during the Vidaai! We actually left laughing and talking. It was honestly the best Vidaai ever. Hahaha." 
-               data-hi="और फाइनली हम घर के लिए निकले। मुझे अच्छे से याद है—भाई साहब, तुम विदाई के टाइम बिल्कुल नहीं रोई थीं! लोग रोने-धोने की उम्मीद कर रहे थे और हम हंसते-बतियाते हुए गाड़ी में बैठ गए। कसम से, 'Best Vidaai' थी वो! नो ड्रामा!">
-               Finally, we left for home. I remember this clearly—you didn't cry at all during the Vidaai! We actually left laughing and talking. It was honestly the best Vidaai ever. Hahaha.
-            </p>
-            <img src="img10.JPG" alt="Happy Vidaai" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">08/02/2025</span>
-            <h2 class="translatable" data-en="Smile. Click. Repeat. (Help Me)" data-hi="इंट्रोवर्ट की शामत">Smile. Click. Repeat. (Help Me)</h2>
-            <p class="translatable" 
-               data-en="Reception Day. Bro, sitting on that stage after being so exhausted was a challenge. And then taking photos with every single guest one by one? You know I'm an introvert! This was torture for me. Ugh, just thinking about it makes me tired again." 
-               data-hi="रिसेप्शन वाला दिन... भाई साहब! इतनी थकान के बाद स्टेज पर 'शोपीस' बनके बैठना और बारी-बारी से सबके साथ फोटो खिंचवाना... उफ्फ! तुम्हें तो पता ही है मैं कितना बड़ा इंट्रोवर्ट हूँ। मेरे लिए तो ये किसी सजा से कम नहीं था। अंदर से रो रहा था, बाहर से स्माइल दे रहा था!" >
-               Reception Day. Bro, sitting on that stage after being so exhausted was a challenge. And then taking photos with every single guest one by one? You know I'm an introvert! This was torture for me. Ugh, just thinking about it makes me tired again.
-            </p>
-            <img src="img11.JPG" alt="Reception Stage" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">08/02/2025</span>
-            <h2 class="translatable" data-en="Recovering the Investment" data-hi="पैसे वसूल फोटोशूट">Recovering the Investment</h2>
-            <p class="translatable" 
-               data-en="After the reception, I dragged the cameraman upstairs because I wanted to get every penny's worth of what we paid him. But honestly? SHE is the one who got the money's worth! Look at this pose—full model style. I was just calculating the cost, while she was serving looks!" 
-               data-hi="रिसेप्शन के बाद मैं कैमरामैन को ऊपर ले गया कि भाई 'पाई-पाई वसूल' करनी है। पर असली वसूली तो मैडम ने की! ज़रा ये पोज़ तो देखो—उफ्फ! एकदम 'फुल मॉडल स्टाइल'। मैं तो बस पैसे वसूलने गया था, पर यहाँ तो अलग ही लेवल का फोटोशूट चल रहा था!">
-               After the reception, I dragged the cameraman upstairs because I wanted to get every penny's worth of what we paid him. But honestly? SHE is the one who got the money's worth! Look at this pose—full model style. I was just calculating the cost, while she was serving looks!
-            </p>
-            <img src="img12.JPG" alt="Model Pose" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">08/02/2025</span>
-            <h2 class="translatable" data-en="Main Bhi Hero Hoon!" data-hi="मैं भी हीरो हूँ! (50-50)">Main Bhi Hero Hoon!</h2>
-            <p class="translatable" 
-               data-en="When Madam was getting her photos clicked, I thought, 'Why should I stay behind?' I stepped up and got my own photos taken too. After all, how can I lag behind in this competition? Marriage is all about equality—it has to be 50-50, right?" 
-               data-hi="जब मैडम जी धड़ाधड़ अपनी फोटोज खिंचवा रही थीं, तो मैंने सोचा मैं पीछे क्यों रहूं? मैंने भी अपना 'हीरो वाला' फोटोशूट करवा लिया। आखिर कॉम्पिटिशन में पीछे कैसे रह सकते हैं भाई? बराबरी का मामला है, फोटोज भी 50-50 होनी चाहिए ना! (वैसे फोटो मेरी भी कम नहीं आई!)">
-               When Madam was getting her photos clicked, I thought, 'Why should I stay behind?' I stepped up and got my own photos taken too. After all, how can I lag behind in this competition? Marriage is all about equality—it has to be 50-50, right?
-            </p>
-            <img src="img13.JPG" alt="My Turn Posing" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">08/02/2025</span>
-            <h2 class="translatable" data-en="Drama Level: Star Plus" data-hi="पाकिस्तानी सीरियल का इंट्रो">Drama Level: Star Plus</h2>
-            <p class="translatable" 
-               data-en="After our posing competition, we finally decided to click a photo together. But look at us! It literally looks like the intro scene of a Pakistani drama serial. So intense, looking away from each other... I can almost hear the background music playing!" 
-               data-hi="कॉम्पिटिशन खत्म होने के बाद सोचा चलो एक फोटो साथ में भी खिंचवा लेते हैं। पर ज़रा हमें देखो! ऐसा लग रहा है जैसे किसी पाकिस्तानी सीरियल का इंट्रो सीन चल रहा हो। दोनों अलग-अलग दिशा में देख रहे हैं, फुल एटीट्यूड में। बस बैकग्राउंड म्यूजिक बजने की कमी है! कसम से, फुल ड्रामा वाइब्स आ रही हैं! 🤣">
-               After our posing competition, we finally decided to click a photo together. But look at us! It literally looks like the intro scene of a Pakistani drama serial. So intense, looking away from each other... I can almost hear the background music playing!
-            </p>
-            <img src="img14.JPG" alt="Pakistani Serial Pose" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">14/02/2025</span>
-            <h2 class="translatable" data-en="Happy Birthday to... Zzzzz" data-hi="कुंभकरण वाली नींद और मेरा केक">Happy Birthday to... Zzzzz</h2>
-            <p class="translatable" 
-               data-en="I came back from the office all excited, carrying your Birthday and Valentine's cake. I thought we'd party! But guess what? You were fast asleep. When I woke you up, you were so groggy that I think you cut the cake in your dreams only! You didn't even know what was happening." 
-               data-hi="मैं ऑफिस से इतनी एक्साइटमेंट में आया, हाथ में बर्थडे और वैलेंटाइन का केक था। सोचा था पार्टी करेंगे! पर यहाँ तो मैडम 'घोड़े बेचकर' सो रही थीं। मैंने उठाया भी तो ऐसे देख रही थीं जैसे मैं कोई एलियन हूँ। इतनी नींद में थीं कि मुझे लगा हकीकत में नहीं, सपने में ही केक काट रही हो! मेरा सारा सरप्राइज आपकी नींद खा गई! 🤣">
-               I came back from the office all excited, carrying your Birthday and Valentine's cake. I thought we'd party! But guess what? You were fast asleep. When I woke you up, you were so groggy that I think you cut the cake in your dreams only! You didn't even know what was happening.
-            </p>
-            <img src="img15.png" alt="Sleepy Cake Cutting" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">14/02/2025</span>
-            <h2 class="translatable" data-en="Where is my Credit?" data-hi="'थैंक यू' की उम्मीद बेकार है">Where is my Credit?</h2>
-            <p class="translatable" 
-               data-en="When she finally woke up properly, she was happy to see the surprise (just look at that smile). But seriously? She didn't even say 'Thank You'! Dare she appreciate my effort? No way. She ate the cake, smiled, and forgot about the credit. Huh!" 
-               data-hi="फिर जब 'महारानी जी' की नींद खुली, तो थोड़ी खुश तो हुईं (फोटो गवाह है)। लेकिन भाई साहब, मजाल है कि मुंह से एक 'Thank You' भी निकल जाए! केक खा लिया, खुश हो गईं, पर पति को क्रेडिट देना तो जैसे इनके संविधान में ही नहीं है! हुह! (इतनी मेहनत का ये सिला मिला!)">
-               When she finally woke up properly, she was happy to see the surprise (just look at that smile). But seriously? She didn't even say 'Thank You'! Dare she appreciate my effort? No way. She ate the cake, smiled, and forgot about the credit. Huh!
-            </p>
-            <img src="img16.png" alt="No Thank You Cake" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">14/02/2025</span>
-            <h2 class="translatable" data-en="Wallet: 0, Wife: 1" data-hi="मॉल का खर्चा और बर्बाद ड्रेस">Wallet: 0, Wife: 1</h2>
-            <p class="translatable" 
-               data-en="Then in the evening, we went to the mall. And bro, the amount of money she made me spend... don't ask! She bought a dress that she ruined in just a few days. Seriously, she has absolutely no appreciation for value. Huh! My money just went down the drain." 
-               data-hi="फिर शाम को हम मॉल घूमने गए। और भाई साहब... मैडम ने जो खर्चा करवाया है ना, क्या बताऊं! दिल बैठ गया था मेरा। और सबसे बड़ा दुख तो ये है कि वो महंगी ड्रेस इन्होंने कुछ ही दिनों में खराब भी कर दी। कसम से, चीजों की कद्र (Value) ही नहीं है बिल्कुल भी! हुह! (पैसा गया पानी में!)">
-               Then in the evening, we went to the mall. And bro, the amount of money she made me spend... don't ask! She bought a dress that she ruined in just a few days. Seriously, she has absolutely no appreciation for value. Huh! My money just went down the drain.
-            </p>
-            <img src="img17.jpg" alt="Mall Shopping" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">14/02/2025</span>
-            <h2 class="translatable" data-en="Living in a Cartoon World" data-hi="हमारा 'कार्टून' अवतार">Living in a Cartoon World</h2>
-            <p class="translatable" 
-               data-en="This photo is also from that same evening at the mall. Remember when that 'Studio Ghibli' anime filter trend was going viral? We thought, 'Why not?' and decided to try it out too. Honestly, it came out pretty cute!" 
-               data-hi="यह फोटो भी उसी शाम की है (हाँ, उसी खर्चीली शाम की!)। याद है जब वो 'जिबली स्टूडियो' (Ghibli Studio) वाला कार्टून बनाने का ट्रेंड चला था? पूरी दुनिया बना रही थी, तो हमने सोचा हम पीछे क्यों रहें? हमने भी ट्राई मार लिया। चलो, कम से कम कार्टून में तो हम शरीफ लग रहे हैं! 🤣">
-               This photo is also from that same evening at the mall. Remember when that 'Studio Ghibli' anime filter trend was going viral? We thought, 'Why not?' and decided to try it out too. Honestly, it came out pretty cute!
-            </p>
-            <img src="img18.PNG" alt="Ghibli Trend Photo" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">15/02/2025</span>
-            <h2 class="translatable" data-en="The Birthday Glitch" data-hi="एक बीवी, दो जन्मदिन?">The Birthday Glitch</h2>
-            <p class="translatable" 
-               data-en="There is a big confusion about her birth date. Her mom says it's on Feb 15th, but she insists it's on the 14th. So, to be safe, I celebrated it on the 14th (Valentine's Day benefit!), and my parents celebrated it on the 15th. This was her first birthday at my home, and she got a double celebration!" 
-               data-hi="अब सुनिए 'बर्थडे घोटाला'। इनकी मम्मी कहती हैं जन्मदिन 15 को है, मैडम अड़ी हैं कि 14 को है (शायद वैलेंटाइन गिफ्ट भी चाहिए था!)। भैया, रिस्क कौन ले? तो मैंने 14 को मना लिया और मेरे मम्मी-पापा ने 15 को मनाया। ससुराल में पहला ही जन्मदिन और सीधा दो दिन का जश्न! कन्फ्यूजन चाहे जो हो, केक तो डबल मिला ना!">
-               There is a big confusion about her birth date. Her mom says it's on Feb 15th, but she insists it's on the 14th. So, to be safe, I celebrated it on the 14th (Valentine's Day benefit!), and my parents celebrated it on the 15th. This was her first birthday at my home, and she got a double celebration!
-            </p>
-            <img src="img19.JPG" alt="First Birthday at Home" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">26/02/2025</span>
-            <h2 class="translatable" data-en="Mom Stealing the Thunder" data-hi="पहली शिवरात्रि और मम्मी का 'स्वैग'">Mom Stealing the Thunder</h2>
-            <p class="translatable" 
-               data-en="This was her first Maha Shivratri at her in-laws'. We all went to the Mahadev temple together. But honestly, forget about us—look at my Mom in the background! She is literally sticking her tongue out. While we were trying to pose decently, she stole the show with her funny expression. She is the coolest!" 
-               data-hi="ससुराल में मैडम की यह पहली महाशिवरात्रि थी। हम सब महादेव के दर्शन करने मंदिर गए थे। लेकिन फोटो ज़रा गौर से देखिए... हम सब तो शरीफ बनके खड़े हैं, पर पीछे मम्मी जी को देखो! जीभ बाहर निकाल के अलग ही 'स्वैग' में हैं। भाई साहब, असली 'कूल' तो मेरी माँ ही हैं, हम तो बस साइड कैरेक्टर हैं! (मम्मी ने पूरी लाइमलाइट चुरा ली!)">
-               This was her first Maha Shivratri at her in-laws'. We all went to the Mahadev temple together. But honestly, forget about us—look at my Mom in the background! She is literally sticking her tongue out. While we were trying to pose decently, she stole the show with her funny expression. She is the coolest!
-            </p>
-            <img src="img20.jpg" alt="Shivratri Group Photo" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">04/03/2025</span>
-            <h2 class="translatable" data-en="The Great Escape (To Maayka)" data-hi="होली वाला 'Escape' (मायके की खुशी)">The Great Escape (To Maayka)</h2>
-            <p class="translatable" 
-               data-en="And here she goes! Madam set off for her home (Maayka) to celebrate Holi, leaving me all alone here. And just look at that happiness on her face! She looks so relieved to leave me behind. It's like she got freedom from a jail or something. Wow." 
-               data-hi="लो जी! मैडम जी तो निकल पड़ीं अपने घर (मायके) होली मनाने। मुझे यहीं अकेला छोड़ दिया! और ज़रा चेहरे की खुशी तो देखो भाई साहब... ऐसा लग रहा है जैसे 'काला पानी' की सजा से आज़ादी मिल गई हो! पति से दूर जाने का इतना सुकून? मतलब हद है यार, थोड़ी तो उदासी दिखा देती झूठी ही सही! 🤣">
-               And here she goes! Madam set off for her home (Maayka) to celebrate Holi, leaving me all alone here. And just look at that happiness on her face! She looks so relieved to leave me behind. It's like she got freedom from a jail or something. Wow.
-            </p>
-            <img src="img21.jpg" alt="Going to Maayka" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">05/03/2025</span>
-            <h2 class="translatable" data-en="Party All Night (Without Me)" data-hi="मायके वाली पार्टी">Party All Night (Without Me)</h2>
-            <p class="translatable" 
-               data-en="And look at this! As soon as she reached her Maayka, the party started. Here she is, enjoying a full feast at a restaurant with her Mom, Mausi, and Sister. Look at that glow! It seems she is having way too much fun without me. Not fair!" 
-               data-hi="और ये देखिए जनाब! मायके पहुंचते ही पार्टी शुरू! रेस्टोरेंट में मम्मी, मौसी और बहन के साथ फुल दावत उड़ाई जा रही है। चेहरे की चमक तो देखो... ऐसा लग रहा है जैसे लॉटरी लग गई हो। यहाँ पतिदेव अकेले हैं और वहां 'गर्ल्स गैंग' के मजे चल रहे हैं। बहुत नाइंसाफी है भाई! (पर चलो, खुश हो तो सब माफ है!)">
-               And look at this! As soon as she reached her Maayka, the party started. Here she is, enjoying a full feast at a restaurant with her Mom, Mausi, and Sister. Look at that glow! It seems she is having way too much fun without me. Not fair!
-            </p>
-            <img src="img22.jpg" alt="Maayka Restaurant Party" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">07/03/2025</span>
-            <h2 class="translatable" data-en="Mission: Bring Wife Back" data-hi="10 दिन का प्लान और मेरी हालत">Mission: Bring Wife Back</h2>
-            <p class="translatable" 
-               data-en="The deal was simple: She goes for 10 days, celebrates Holi on the 14th, and returns. But while she was partying, I was miserable alone! I couldn't wait, so I crashed the party and reached her house in just 3 days to bring her back. Since it was my first time going there to pick her up, my sister-in-law (Sali Sahiba) welcomed me with a shower of flowers. Look at me blushing!" 
-               data-hi="बात तो ये हुई थी कि मैडम 4 तारीख को जाएंगी और 10 दिन बाद, 14 को होली मनाकर वापस आएंगी। पर यहाँ मेरा मन ही नहीं लगा! रहा नहीं गया भाई। 10 दिन तो छोड़ो, मैं 3 दिन में ही ससुराल धमक पड़ा इन्हें वापस लेने। और वहाँ देखो स्वागत—साली साहिबा ने जीजा जी पर फूलों की बारिश कर दी! पहली बार गया था न, तो वीआईपी ट्रीटमेंट मिला। (असली बात तो ये है कि मुझसे दूरी बर्दाश्त नहीं हुई!) हाहा!">
-               The deal was simple: She goes for 10 days, celebrates Holi on the 14th, and returns. But while she was partying, I was miserable alone! I couldn't wait, so I crashed the party and reached her house in just 3 days to bring her back. Since it was my first time going there to pick her up, my sister-in-law (Sali Sahiba) welcomed me with a shower of flowers. Look at me blushing!
-            </p>
-            <img src="img23.png" alt="Flower Shower Welcome" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">13/03/2025</span>
-            <h2 class="translatable" data-en="The U-Turn (Driver Duty)" data-hi="नियम, कानून और मेरा पेट्रोल">The U-Turn (Driver Duty)</h2>
-            <p class="translatable" 
-               data-en="So, I had brought her back early, but traditions had other plans. Apparently, the rule says the first Holi MUST be celebrated at her Maayka. So, we packed up again, drove back on the 13th, celebrated Holi, and finally returned on the 15th. Basically, I became a full-time driver that week!" 
-               data-hi="मैं तो हीरो बनकर उन्हें 3 दिन में वापस ले आया था, पर 'शास्त्र' आड़े आ गए! नियम है कि पहली होली मायके में ही मननी चाहिए। तो लो जी, फिर से गाड़ी स्टार्ट की और 13 तारीख को वापस ससुराल गए। होली मनाई और 15 को वापस आए। मतलब पेट्रोल फूंका, ड्राइविंग की, पर रस्में तो निभानी पड़ती हैं भाई! (वैसे ड्राइवर वाली फीलिंग पक्की हो गई थी!)">
-               So, I had brought her back early, but traditions had other plans. Apparently, the rule says the first Holi MUST be celebrated at her Maayka. So, we packed up again, drove back on the 13th, celebrated Holi, and finally returned on the 15th. Basically, I became a full-time driver that week!
-            </p>
-            <img src="img24.jpg" alt="Holi Travel Selfie" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">17/03/2025</span>
-            <h2 class="translatable" data-en="Mandatory Madness" data-hi="मस्ती नहीं की तो क्या किया?">Mandatory Madness</h2>
-            <p class="translatable" 
-               data-en="And here we are just goofing around. Because a little fun is necessary... actually, scratch that, it's NOT just 'a little' necessary, it is VERY necessary! Life gets boring if you're always serious. These crazy moments are what keep us going." 
-               data-hi="और ये हम थोड़ी मस्ती करते हुए। क्योंकि लाइफ में थोड़ा फन भी जरूरी है... अरे रुकिए, थोड़ा नहीं, 'बहुत' जरूरी है! सीरियस तो पूरी दुनिया बैठी है, हम तो ऐसे ही हंसते-खेलते अच्छे लगते हैं। शादी का मतलब सिर्फ जिम्मेदारियां नहीं, थोड़ी पागलपंती भी है!">
-               And here we are just goofing around. Because a little fun is necessary... actually, scratch that, it's NOT just 'a little' necessary, it is VERY necessary! Life gets boring if you're always serious. These crazy moments are what keep us going.
-            </p>
-            <img src="img25.jpg" alt="Fun Moments" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">28/03/2025</span>
-            <h2 class="translatable" data-en="Beauty and the Beast (Filter Ver.)" data-hi="बर्थडे वाली मस्ती (Disney Style)">Beauty and the Beast (Filter Ver.)</h2>
-            <p class="translatable" 
-               data-en="And then, on the evening of my birthday, we continued the madness. We were just goofing around with these filters. Look at my expression! I look like I've seen a ghost (or maybe the bill?), and she looks like a cute animated princess. Just another normal evening of us being kids!" 
-               data-hi="और फिर मेरे जन्मदिन की शाम को भी हमारी मस्ती चालू रही। हम बस फिल्टर के साथ टाइम पास कर रहे थे। मेरी शक्ल तो देखो! ऐसा लग रहा है जैसे मैंने भूत देख लिया हो (या शायद क्रेडिट कार्ड का बिल!), और मैडम एकदम 'क्यूट प्रिंसेस' बनी बैठी हैं। बस हम दोनों बच्चे बनके खेल रहे थे!">
-               And then, on the evening of my birthday, we continued the madness. We were just goofing around with these filters. Look at my expression! I look like I've seen a ghost (or maybe the bill?), and she looks like a cute animated princess. Just another normal evening of us being kids!
-            </p>
-            <img src="img26.jpg" alt="Disney Filter Fun" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">06/04/2025</span>
-            <h2 class="translatable" data-en="Divine Vibes & Good Times" data-hi="इस्कॉन मंदिर और हमारा 'Fun'">Divine Vibes & Good Times</h2>
-            <p class="translatable" 
-               data-en="Do you remember this photo? This is from when we went to the ISKCON Temple. We had so much fun that day! It wasn't just about prayers; it was about the peace, the vibe, and enjoying each other's company in such a beautiful place." 
-               data-hi="याद है ये फोटो कहाँ की है? ये तब की है जब हम इस्कॉन टेम्पल (ISKCON Temple) गए थे। कितना मज़ा आया था ना! सिर्फ दर्शन नहीं, हमने वहाँ खूब मस्ती भी की थी। वो शांति, वो वाइब और तुम्हारा साथ... सब कुछ एकदम परफेक्ट था। (और प्रसाद तो याद ही होगा!)">
-               Do you remember this photo? This is from when we went to the ISKCON Temple. We had so much fun that day! It wasn't just about prayers; it was about the peace, the vibe, and enjoying each other's company in such a beautiful place.
-            </p>
-            <img src="img27.jpg" alt="ISKCON Temple Visit" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">06/04/2025</span>
-            <h2 class="translatable" data-en="Caught Red-Handed!" data-hi="आइसक्रीम और 'शांति'">Caught Red-Handed!</h2>
-            <p class="translatable" 
-               data-en="Look at this photo, remember anything? Why is your mouth shut tight? You were busy eating ice cream, and I suddenly took a photo without alerting you. You saw the camera and went completely silent! Busted! You look so innocent, but we both know your mouth is full of ice cream! 🤪" 
-               data-hi="ज़रा ये फोटो तो देखो, कुछ याद आया? मुंह ऐसे बंद क्यों है आपका? क्योंकि मैडम जी आइसक्रीम खाने में व्यस्त थीं और मैंने बिना बताए फोटो ले ली! जैसे ही कैमरा देखा, अचानक एकदम 'शांत' हो गईं। मुंह में आइसक्रीम छिपाई है और ऊपर से भोला चेहरा... वाह! पकड़ी गईं न! 🤪">
-               Look at this photo, remember anything? Why is your mouth shut tight? You were busy eating ice cream, and I suddenly took a photo without alerting you. You saw the camera and went completely silent! Busted! You look so innocent, but we both know your mouth is full of ice cream! 🤪
-            </p>
-            <img src="img28.jpg" alt="Ice Cream Candid" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">08/04/2025</span>
-            <h2 class="translatable" data-en="Baby Face Alert!" data-hi="क्लीन शेव और मेरा 'पोपट'">Baby Face Alert!</h2>
-            <p class="translatable" 
-               data-en="Remember this? I decided to go 'Clean Shave' for the first time after the wedding. Oh man, it felt so awkward! Saurav and Laxmi couldn't stop laughing at my baby face. But hey, despite the jokes, we went to Ved Van Park afterwards and actually had a really great time." 
-               data-hi="याद है ये? शादी के बाद पहली बार मैंने 'क्लीन शेव' करने की गलती की थी। कसम से, इतना अजीब लग रहा था ना! सौरभ और लक्ष्मी तो हंस-हंस के पागल हो गए थे, मेरा पूरा मज़ाक बना दिया। पर चलो, फिर हम 'वेद वन पार्क' (Ved Van Park) गए और वहां खूब मजे किए। (भले ही मैं बिना दाढ़ी के अजीब लग रहा था, पर एन्जॉय पूरा किया!)">
-               Remember this? I decided to go 'Clean Shave' for the first time after the wedding. Oh man, it felt so awkward! Saurav and Laxmi couldn't stop laughing at my baby face. But hey, despite the jokes, we went to Ved Van Park afterwards and actually had a really great time.
-            </p>
-            <img src="img29.jpg" alt="Clean Shave at Ved Van Park" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">08/04/2025</span>
-            <h2 class="translatable" data-en="Romantic or Awkward?" data-hi="शर्मनाक फोटोशूट और पब्लिक की नज़रें">Romantic or Awkward?</h2>
-            <p class="translatable" 
-               data-en="In that same park, a photographer approached us and offered to click some shots. But oh god, the poses he suggested! Do you remember how many people were watching? We were both so shy, dying of embarrassment while holding these romantic poses in front of a live audience. But hey, the photo looks good, right?" 
-               data-hi="उसी पार्क में हमें एक फोटोग्राफर मिल गया था जिसने कहा 'सर, अच्छी फोटो खींच दूंगा'। पर भाई साहब, उसने जो पोज़ बताए! याद है वहां कितनी भीड़ थी? हम दोनों को इतनी शर्म आ रही थी कि जमीन फट जाए और हम समा जाएं! पब्लिक के सामने ऐसे रोमांटिक पोज़ देना... उफ्फ! अंदर से हालत खराब थी, पर फोटो के लिए स्माइल तो करनी ही थी!" >
-               In that same park, a photographer approached us and offered to click some shots. But oh god, the poses he suggested! Do you remember how many people were watching? We were both so shy, dying of embarrassment while holding these romantic poses in front of a live audience. But hey, the photo looks good, right?
-            </p>
-            <img src="img30.JPG" alt="Park Photoshoot Pose" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">08/04/2025</span>
-            <h2 class="translatable" data-en="Blessed Chaos" data-hi="कालका जी और वो प्यारा बच्चा">Blessed Chaos</h2>
-            <p class="translatable" 
-               data-en="That same evening, we visited Kalka Ji Mandir. Do you remember that little kid who kept looking at you and smiling again and again? That was such a sweet moment. But oh god, the crowd! It was packed. We were so lost in the Darshan and the crowd that we forgot to take pictures. We finally clicked this one outside just before leaving!" 
-               data-hi="उसी शाम हम कालका जी मंदिर गए थे। याद है वो छोटा सा बच्चा जो बार-बार तुम्हें देख के स्माइल कर रहा था? कितना प्यारा था ना! (शायद वो भी फ्यूचर का हिंट दे रहा था!) पर उफ्फ... भीड़ तो पूछो मत! इतनी धक्का-मुक्की थी। फाइनली दर्शन हुए और जब वापस जा रहे थे, तब याद आया—अरे! एक भी फोटो तो ली ही नहीं! फिर हमने बाहर आकर ये सेल्फी ली।">
-               That same evening, we visited Kalka Ji Mandir. Do you remember that little kid who kept looking at you and smiling again and again? That was such a sweet moment. But oh god, the crowd! It was packed. We were so lost in the Darshan and the crowd that we forgot to take pictures. We finally clicked this one outside just before leaving!
-            </p>
-            <img src="img31.jpg" alt="Kalka Ji Mandir Selfie" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">13/04/2025</span>
-            <h2 class="translatable" data-en="My Flop Masterplan" data-hi="मेरा सरप्राइज और तुम्हारी ज़िद">My Flop Masterplan</h2>
-            <p class="translatable" 
-               data-en="And this is when we went to your best friend's wedding. Remember I kept refusing to go? Actually, I had already decided to go! My master plan was to say 'Yes' at the very last moment to surprise you and see that smile. But you didn't even give me a chance! You forced and convinced me so hard that I had to agree before my big reveal. My surprise was ruined, but hey, we made it!" 
-               data-hi="और ये तब की बात है जब हम तुम्हारी बेस्ट फ्रेंड की शादी में गए थे। याद है मैं मना कर रहा था? लेकिन सच तो ये है कि मैंने पहले ही सोच लिया था कि जाऊंगा। मेरा 'मास्टर प्लान' था कि लास्ट मोमेंट पर 'हाँ' बोलकर तुम्हें सरप्राइज दूंगा। लेकिन तुमने तो मौका ही नहीं दिया! इतना फोर्स किया, इतना मनाया कि मेरा सरप्राइज प्लान धरा का धरा रह गया। (पर चलो, फाइनली हम गए और मजे किए!)">
-               And this is when we went to your best friend's wedding. Remember I kept refusing to go? Actually, I had already decided to go! My master plan was to say 'Yes' at the very last moment to surprise you and see that smile. But you didn't even give me a chance! You forced and convinced me so hard that I had to agree before my big reveal. My surprise was ruined, but hey, we made it!
-            </p>
-            <img src="img32.jpg" alt="At Best Friend's Wedding" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">27/04/2025</span>
-            <h2 class="translatable" data-en="Dhoom Machale (Spiritual Edition)" data-hi="खाटू श्याम जी और हमारी स्कूटी राइड">Dhoom Machale (Spiritual Edition)</h2>
-            <p class="translatable" 
-               data-en="This photo is from our visit to Khatu Shyam Ji temple. Remember the arrangement? Papa, Mummy, and my sister came separately, but you and I went on the scooty! That ride was amazing—just the two of us, the open road, and the wind. It felt like a mini road trip date before the darshan." 
-               data-hi="और ये फोटो तब की है जब हम खाटू श्याम जी (Khatu Shyam Ji) के मंदिर गए थे। याद है हमारा प्लान? पापा, मम्मी और बहन अलग आए थे, लेकिन हम दोनों स्कूटी पर 'लॉन्ग ड्राइव' पर निकले थे! वो स्कूटी की सवारी, वो हवा और तुम्हारा साथ... दर्शन से पहले ही दिल खुश हो गया था। वो छोटी सी यात्रा हमारे लिए किसी रोमांटिक ट्रिप से कम नहीं थी!">
-               This photo is from our visit to Khatu Shyam Ji temple. Remember the arrangement? Papa, Mummy, and my sister came separately, but you and I went on the scooty! That ride was amazing—just the two of us, the open road, and the wind. It felt like a mini road trip date before the darshan.
-            </p>
-            <img src="img33.jpg" alt="Khatu Shyam Ji Temple" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">07/05/2025</span>
-            <h2 class="translatable" data-en="Home Sweet Home Cinema" data-hi="मूवी नाइट और फैमिली टाइम">Home Sweet Home Cinema</h2>
-            <p class="translatable" 
-               data-en="And here we are, just chilling and watching a movie. The three of us—you, me, and my sister Laxmi. It’s such a simple moment, but it feels so good. No drama, no travel, just us relaxing at home and enjoying each other's company." 
-               data-hi="और ये हम तीनों—आप, मैं और मेरी बहन लक्ष्मी—आराम से मूवी देख रहे थे और चिल कर रहे थे। ये पल बहुत सिंपल है, पर बहुत प्यारा है। कोई भागदौड़ नहीं, बस घर पर सुकून से बैठकर फैमिली के साथ वक्त बिताना। (लक्ष्मी के साथ तुम्हारी बॉन्डिंग देखकर दिल खुश हो जाता है!)">
-               And here we are, just chilling and watching a movie. The three of us—you, me, and my sister Laxmi. It’s such a simple moment, but it feels so good. No drama, no travel, just us relaxing at home and enjoying each other's company.
-            </p>
-            <img src="img34.jpg" alt="Movie Night with Sister" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">26/05/2025</span>
-            <h2 class="translatable" data-en="True Love (Is Hot... Literally)" data-hi="वट सावित्री और मेरे जलते पैर">True Love (Is Hot... Literally)</h2>
-            <p class="translatable" 
-               data-en="And this was your first Vat Savitri Pooja. While Madam sat comfortably inside, I was given the royal order: 'Go fetch a branch of the Banyan tree!' And if that wasn't enough, I had to stand barefoot on the scorching hot terrace while the rituals were going on. Oh God! You pray for my long life, but you almost killed me with that heat! True love is painful, literally." 
-               data-hi="और यह आपकी पहली 'वट सावित्री पूजा' थी। अब मैडम तो खुद आराम से अंदर बैठी थीं, और मुझे फरमान सुना दिया—'जाओ बरगद के पेड़ की टहनी लेकर आओ!' इतना ही नहीं, इतनी कड़कती धूप में मुझे नंगे पैर छत पर खड़ा करवा रखा था। हे भगवान! पति की लंबी उम्र मांग रही थीं या मेरी तपस्या ले रही थीं? मेरे पैर जल गए, पर मजाल है मैडम को कोई फर्क पड़े! 🤣">
-               And this was your first Vat Savitri Pooja. While Madam sat comfortably inside, I was given the royal order: 'Go fetch a branch of the Banyan tree!' And if that wasn't enough, I had to stand barefoot on the scorching hot terrace while the rituals were going on. Oh God! You pray for my long life, but you almost killed me with that heat! True love is painful, literally.
-            </p>
-            <img src="img35.jpg" alt="Vat Savitri Pooja" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">09/08/2025</span>
-            <h2 class="translatable" data-en="The 'Laxmi' Arrival Smile" data-hi="रक्षाबंधन और 'पैसों' वाली खुशी">The 'Laxmi' Arrival Smile</h2>
-            <p class="translatable" 
-               data-en="And here is your first Raksha Bandhan after marriage. Both your brothers came to visit. But look at that smile on Madam's face! No, no, no... don't be fooled. That happiness isn't just because she is meeting her brothers. That is the pure joy of knowing she is about to get money! I know exactly what's going on in that mind! Hehehe." 
-               data-hi="और यह शादी के बाद आपका पहला रक्षाबंधन! आपके दोनों भाई आए हुए थे। और ज़रा मैडम जी की खुशी तो देखो! ना ना ना... गलतफहमी में मत रहना। यह खुशी भाइयों से मिलने की नहीं है, यह खुशी उस 'रोकड़े' (पैसे) की है जो अभी मिलने वाले हैं! मुझे सब पता है, ये मुस्कान शगुन देख के ही आती है! hehehe (पोल खुल गई!)">
-               And here is your first Raksha Bandhan after marriage. Both your brothers came to visit. But look at that smile on Madam's face! No, no, no... don't be fooled. That happiness isn't just because she is meeting her brothers. That is the pure joy of knowing she is about to get money! I know exactly what's going on in that mind! Hehehe.
-            </p>
-            <img src="img36.jpg" alt="Raksha Bandhan Celebration" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">15/08/2025</span>
-            <h2 class="translatable" data-en="Houston, We Have a Problem" data-hi="आज़ादी का जश्न और जला हुआ गुब्बारा">Houston, We Have a Problem</h2>
-            <p class="translatable" 
-               data-en="And here we are celebrating Independence Day by flying hot air balloons (sky lanterns). Man, that was so much fun! I actually bought 3 of them with full enthusiasm, but only 2 made it to the sky. The third one? It tragically burned up right here on the ground. A partial success, but the view was worth it!" 
-               data-hi="और ये हमारा इंडिपेंडेंस डे सेलिब्रेशन! हम हॉट एयर बैलून (स्काई लालटेन) उड़ा रहे थे। भाई, कितना मज़ा आया था ना! मैं पूरे जोश में 3 लेकर आया था, लेकिन उड़े सिर्फ 2 ही। एक तो बेचारा नीचे ही जल भून कर 'शहीद' हो गया। (शायद उसे ज़मीन से ज़्यादा प्यार था!) लेकिन जो दो उड़े, वो बहुत सुंदर लग रहे थे।">
-               And here we are celebrating Independence Day by flying hot air balloons (sky lanterns). Man, that was so much fun! I actually bought 3 of them with full enthusiasm, but only 2 made it to the sky. The third one? It tragically burned up right here on the ground. A partial success, but the view was worth it!
-            </p>
-            <img src="img37.png" alt="Independence Day Balloon" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">16/08/2025</span>
-            <h2 class="translatable" data-en="Kitchen Concert: Live!" data-hi="जन्माष्टमी और बर्तनों वाला संगीत">Kitchen Concert: Live!</h2>
-            <p class="translatable" 
-               data-en="Janmashtami was a blast! But remember the musical situation? We only had one Manjira (cymbal), which you were busy playing. So, what did the rest of us do? Me, Laxmi, and Saurav grabbed kitchen utensils (bartan) and started banging them to make music! It was a total 'Jugad' concert. But after all that chaotic fun, we performed a beautiful Aarti for Laddoo Gopal Ji." 
-               data-hi="और जन्माष्टमी के दिन तो भाई मजे ही आ गए थे! याद है वो 'जुगाड़' संगीत? हमारे पास सिर्फ एक मंजीरा था, जो आप बजा रही थीं। तो हम बाकी लोग (मैं, लक्ष्मी और सौरभ) पीछे नहीं रहे—हमने रसोई के बर्तन उठाए और उन्हें ही बजाना शुरू कर दिया! क्या शोर मचाया था हमने! लेकिन उस बर्तन-तोड़ मस्ती के बाद, हमने लड्डू गोपाल जी की बहुत प्यारी आरती की। (भक्ति में शोर भी संगीत लगता है!)">
-               Janmashtami was a blast! But remember the musical situation? We only had one Manjira (cymbal), which you were busy playing. So, what did the rest of us do? Me, Laxmi, and Saurav grabbed kitchen utensils (bartan) and started banging them to make music! It was a total 'Jugad' concert. But after all that chaotic fun, we performed a beautiful Aarti for Laddoo Gopal Ji.
-            </p>
-            <img src="img38.png" alt="Janmashtami Aarti" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">10/10/2025</span>
-            <h2 class="translatable" data-en="The Power Duo" data-hi="सास-बहू या माँ-बेटी?">The Power Duo</h2>
-            <p class="translatable" 
-               data-en="Just look at these two! Look at the bonding between the Mother-in-Law and Daughter-in-Law. Honestly, they don't look like Saas-Bahu at all; they look exactly like a mother and daughter. This photo is from Karwa Chauth. Seeing them smiling together like this is the biggest blessing for me." 
-               data-hi="ज़रा दोनों सास-बहू को देखो तो सही! इनकी बॉन्डिंग देखकर तो ऐसा लग रहा है जैसे ये सास-बहू नहीं, बल्कि सगी माँ-बेटी हों। ये करवा चौथ की फोटो है। (सच में, घर की लक्ष्मी और घर की 'होम मिनिस्टर' को ऐसे खुश देखकर दिल भर आता है!)">
-               Just look at these two! Look at the bonding between the Mother-in-Law and Daughter-in-Law. Honestly, they don't look like Saas-Bahu at all; they look exactly like a mother and daughter. This photo is from Karwa Chauth. Seeing them smiling together like this is the biggest blessing for me.
-            </p>
-            <img src="karwachauth.jpg" alt="Saas Bahu Bonding" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">12/10/2025</span>
-            <h2 class="translatable" data-en="Art Attack & The Unpaid Debt" data-hi="ड्राइंग वॉर और इनाम का 'घोटाला'">Art Attack & The Unpaid Debt</h2>
-            <p class="translatable" 
-               data-en="Do you remember this drawing competition? You used to brag so much—'I am so good at drawing, blah blah.' I hadn't touched a pencil in 5 or 6 years, but I still accepted your challenge. And guess what? I WON! But the saddest part? You scammed me! You never gave me the prize money you promised. Huh! Justice for Gaurav!" 
-               data-hi="ये ड्राइंग कॉम्पिटिशन याद तो होगा ही? बहुत बड़ी-बड़ी बातें करती थीं—'मैं ड्राइंग में ऐसी हूँ, वैसी हूँ'। मैंने 5-6 साल से ड्राइंग छोड़ी हुई थी, फिर भी मैंने चैलेंज लिया। और नतीजा? मैं जीत गया! (देखो सबूत सामने है)। लेकिन असली दुख तो ये है कि आपने 'इनाम का घोटाला' कर दिया। जीतने के बाद जो पैसे मिलने थे, वो आज तक नहीं मिले! हुह! (मेरी मेहनत और मेरा इनाम, दोनों खा गईं!)">
-               Do you remember this drawing competition? You used to brag so much—'I am so good at drawing, blah blah.' I hadn't touched a pencil in 5 or 6 years, but I still accepted your challenge. And guess what? I WON! But the saddest part? You scammed me! You never gave me the prize money you promised. Huh! Justice for Gaurav!
-            </p>
-            <img src="img39.jpg" alt="Drawing Competition" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">20/10/2025</span>
-            <h2 class="translatable" data-en="Noise Pollution: Sponsored by Us" data-hi="दिवाली: आपके हिस्से के पटाखे हमने फोड़े!">Noise Pollution: Sponsored by Us</h2>
-            <p class="translatable" 
-               data-en="And just like that, Diwali arrived! Time really flies. You decided not to burst any crackers, but don't worry, we didn't let that quota go to waste. Laxmi and I took the responsibility and burst all the crackers on your behalf too! We made sure there was enough noise for everyone. Hehe!" 
-               data-hi="और देखते ही देखते दिवाली आ गई! पता ही नहीं चला वक्त कैसे बीत गया। आपने तो पटाखे फोड़े नहीं (शायद प्रदूषण का बहाना था या डर!), लेकिन टेंशन मत लो—आपके हिस्से के पटाखे मैंने और लक्ष्मी ने फोड़ दिए! हमने आपका कोटा भी पूरा कर दिया। (शोर में कोई कमी नहीं छोड़ी हमने!) हीही!">
-               And just like that, Diwali arrived! Time really flies. You decided not to burst any crackers, but don't worry, we didn't let that quota go to waste. Laxmi and I took the responsibility and burst all the crackers on your behalf too! We made sure there was enough noise for everyone. Hehe!
-            </p>
-            <img src="img40.jpg" alt="Diwali Celebration" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">10/11/2025</span>
-            <h2 class="translatable" data-en="What's Mine is Yours" data-hi="मेरी हुडी और तुम्हारा 'कब्ज़ा'">What's Mine is Yours</h2>
-            <p class="translatable" 
-               data-en="And look at this! You have successfully captured my hoodie. You are pretending to be all cute and innocent while wearing my clothes. (Okay fine, I have to admit, you actually DO look cute, but don't let it get to your head!). My wardrobe is officially yours now." 
-               data-hi="और ये देखो! मेरी हुडी पर पूरी तरह से 'कब्ज़ा' करके बैठी हैं। क्यूट बनने की एक्टिंग चल रही है... (वैसे सच बोलूं तो लग भी रही हो, पर मैं इतनी आसानी से तारीफ नहीं करूँगा!)। अब मेरे कपड़े मेरे नहीं रहे, सब पर इनका राज है। पति की हुडी में पत्नी हमेशा ज्यादा अच्छी लगती है, है ना?" >
-               And look at this! You have successfully captured my hoodie. You are pretending to be all cute and innocent while wearing my clothes. (Okay fine, I have to admit, you actually DO look cute, but don't let it get to your head!). My wardrobe is officially yours now.
-            </p>
-            <img src="img41.jpg" alt="Wife in Husband's Hoodie" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">12/11/2025</span>
-            <h2 class="translatable" data-en="Level Up: Parents Edition" data-hi="हम 'कपल' से 'पेरेंट्स' बन गए!">Level Up: Parents Edition</h2>
-            <p class="translatable" 
-               data-en="And finally, the day arrived when our lives changed forever. On November 12th, we were blessed with a baby boy. I know the delivery wasn't normal; there were complications and you went through so much pain. It wasn't easy. But trust me, when I look at our baby, everything feels worth it. All the struggle fades away in front of his face. We made it." 
-               data-hi="और आखिरकार वो दिन आ ही गया जब हमारी दुनिया बदल गई। 12 नवंबर को हम 'कपल' से 'पेरेंट्स' बन गए—हमारे घर नन्हा राजकुमार आया! मुझे पता है कि डिलीवरी नॉर्मल नहीं थी, बहुत दिक्कतें आईं और तुमने बहुत दर्द सहा। वो समय आसान नहीं था। लेकिन सच कहूँ? जब मैं बाबू को देखता हूँ, तो लगता है कि वो सारा दर्द, वो सारी परेशानी 'वर्थ इट' (worth it) थी। इसे देखते ही सब कुछ ठीक लगता है।">
-               And finally, the day arrived when our lives changed forever. On November 12th, we were blessed with a baby boy. I know the delivery wasn't normal; there were complications and you went through so much pain. It wasn't easy. But trust me, when I look at our baby, everything feels worth it. All the struggle fades away in front of his face. We made it.
-            </p>
-            <img src="img42.jpg" alt="Newborn Baby Boy" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">17/11/2025</span>
-            <h2 class="translatable" data-en="The Boss is Sleeping" data-hi="छठी की मालिश और 'थके हुए' साहब">The Boss is Sleeping</h2>
-            <p class="translatable" 
-               data-en="This was on the day of Chhathi (6th day ceremony). We moisturized his whole body with baby oil for the first time before the puja. And just look at him sleeping! He is sleeping so soundly, as if he is the one who did all the hard work in the house. He looks like a tired little boss taking a well-deserved nap!" 
-               data-hi="यह छठी (Chhathi) वाले दिन की फोटो है। पूजा से पहले हमने पहली बार बाबू को बेबी ऑयल से नहलाया (मालिश की) और तैयार किया। और जनाब को देखो! ऐसे घोड़े बेचकर सो रहे हैं जैसे घर का सारा काम इन्होंने ही किया हो! मालिश करवाई और बस... 'अब मुझे कोई डिस्टर्ब न करे'। एकदम 'बॉस' वाली फीलिंग में सो रहा है हमारा शेर!">
-               This was on the day of Chhathi (6th day ceremony). We moisturized his whole body with baby oil for the first time before the puja. And just look at him sleeping! He is sleeping so soundly, as if he is the one who did all the hard work in the house. He looks like a tired little boss taking a well-deserved nap!
-            </p>
-            <img src="img43.jpg" alt="Baby Sleeping After Oil Massage" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">17/11/2025</span>
-            <h2 class="translatable" data-en="The Name Game: Tie!" data-hi="दक्ष या दीपक? चलो दोनों रख लेते हैं!">The Name Game: Tie!</h2>
-            <p class="translatable" 
-               data-en="After the Chhathi Puja, it was time for the biggest decision—Naming the Baby! Me and his mom had lovingly picked the name 'Daksh'. But then came the twist—Dada ji (Grandpa) insisted on 'Deepak' because he is the 'Kuldeepak' (light of the clan). So, what did we do? We compromised! He is 'Daksh' for the world (school & documents) and 'Deepak' for home. Problem solved, and everyone is happy!" 
-               data-hi="छठी पूजने के बाद सबसे बड़ा सवाल आया—नाम क्या रखें? मैंने और इसकी मम्मी ने बड़े प्यार से 'दक्ष' (Daksh) सोचा था। लेकिन फिर एंट्री हुई दादा जी की! उनका कहना था—'नहीं, इसका नाम दीपक होगा, क्योंकि ये हमारा कुलदीपक है'। घर में दो पक्ष बन गए। अंत में हमने वही किया जो समझदार लोग करते हैं—दोनों नाम रख लिए! अब ऑफिशियल डॉक्यूमेंट्स और स्कूल के लिए ये 'दक्ष' है, और घर पर प्यार से बुलाने के लिए 'दीपक'। (दादा जी भी खुश, हम भी खुश!)">
-               After the Chhathi Puja, it was time for the biggest decision—Naming the Baby! Me and his mom had lovingly picked the name 'Daksh'. But then came the twist—Dada ji (Grandpa) insisted on 'Deepak' because he is the 'Kuldeepak' (light of the clan). So, what did we do? We compromised! He is 'Daksh' for the world (school & documents) and 'Deepak' for home. Problem solved, and everyone is happy!
-            </p>
-            <img src="img44.jpg" alt="Baby Daksh aka Deepak" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">12/12/2025</span>
-            <h2 class="translatable" data-en="1 Month of Cuteness (My Genes)" data-hi="दक्ष का पहला महीना और क्यूटनेस ओवरलोड">1 Month of Cuteness (My Genes)</h2>
-            <p class="translatable" 
-               data-en="And just like that, Daksh is already 1 month old! Time flies so fast. Just look at how cute my son looks in this photo. After all, he takes after his father, right? (I know his mom might disagree, but the cuteness proves it's my genes! Hehe)." 
-               data-hi="और देखते ही देखते दक्ष 1 महीने का हो गया! वक्त कितनी जल्दी बीतता है। ज़रा देखो तो कितना प्यारा (cute) लग रहा है मेरा बेटा। आखिर मुझपे जो गया है! है ना? (अब मम्मी चाहे जो बोले, पर ये क्यूटनेस तो पापा वाली ही है! हीही!)">
-               And just like that, Daksh is already 1 month old! Time flies so fast. Just look at how cute my son looks in this photo. After all, he takes after his father, right? (I know his mom might disagree, but the cuteness proves it's my genes! Hehe).
-            </p>
-            <img src="img45.png" alt="Daksh One Month Celebration" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">14/12/2025</span>
-            <h2 class="translatable" data-en="The Boys' Club (No Entry for Mom)" data-hi="हमारी बॉन्डिंग और जलती हुई मम्मी">The Boys' Club (No Entry for Mom)</h2>
-            <p class="translatable" 
-               data-en="Just look at our bonding! I think someone is getting a little jealous seeing us like this. Right, baby? I'm telling the truth, aren't I? (Don't worry, we still love you, Mommy, but this 'Boys Club' is special!)" 
-               data-hi="ज़रा हमारी बॉन्डिंग तो देखो! मुझे पक्का यकीन है कि हमें ऐसे देखकर 'किसी' (यानी आपकी मम्मी) को तो पक्का जलन हो रही होगी। क्यों बाबू?? मैं सही कह रहा हूँ ना? (अब मम्मी चाहे जो भी कहें, पर बाप-बेटे की जोड़ी का मुकाबला कोई नहीं कर सकता!)">
-               Just look at our bonding! I think someone is getting a little jealous seeing us like this. Right, baby? I'm telling the truth, aren't I? (Don't worry, we still love you, Mommy, but this 'Boys Club' is special!)
-            </p>
-            <img src="img46.jpg" alt="Father and Son Bonding" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">25/12/2025</span>
-            <h2 class="translatable" data-en="Santa Baby" data-hi="हमारा नन्हा सांता और हमारे 'एक्सपेरिमेंट'">Santa Baby</h2>
-            <p class="translatable" 
-               data-en="It was Christmas time, so we thought, why not turn Daksh into our little Santa Claus? Finally, we have someone we can 'experiment' on! It's so much fun to dress him up in funny and cute outfits. He doesn't know what's happening, but he looks absolutely adorable. Best Christmas gift ever!" 
-               data-hi="क्रिसमस का समय था, तो हमने सोचा क्यों ना दक्ष को भी 'सांता क्लॉज' बना दिया जाए? आखिर अब हमारे पास भी कोई है जिस पर हम ऐसे प्यारे 'एक्सपेरिमेंट' कर सकते हैं! उसे ऐसे फनी और क्यूट कपड़े पहनाने में कितना मज़ा आता है ना। बेचारे को पता भी नहीं कि उसके साथ क्या हो रहा है, पर लग बहुत प्यारा रहा है!" >
-               It was Christmas time, so we thought, why not turn Daksh into our little Santa Claus? Finally, we have someone we can 'experiment' on! It's so much fun to dress him up in funny and cute outfits. He doesn't know what's happening, but he looks absolutely adorable. Best Christmas gift ever!
-            </p>
-            <img src="img47.jpg" alt="Daksh dressed as Santa" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container left">
-        <div class="content">
-            <span class="date">27/12/2025</span>
-            <h2 class="translatable" data-en="Ctrl+C, Ctrl+V (Sleeping Mode)" data-hi="सोने के मामले में: बिल्कुल मम्मी पे!">Ctrl+C, Ctrl+V (Sleeping Mode)</h2>
-            <p class="translatable" 
-               data-en="Whatever else he might have inherited from anyone, when it comes to sleeping, my son is exactly like his mother! Just look at them—sleeping in the exact same pose. And it's not just sleeping; even when they wake up, they both stretch their hands up in the exact same way. It's like seeing a copy-paste in real life! 😆" 
-               data-hi="बाकी चीजें चाहे किसी पर भी गई हों, लेकिन सोने के मामले में मेरा बेटा बिल्कुल अपनी मम्मी पर गया है! ज़रा देखो तो सही—एकदम 'सेम टू सेम' (Same to Same) स्टाइल में सो रहे हैं। और सिर्फ सोना ही नहीं, उठते वक्त भी दोनों एक ही तरीके से हाथ ऊपर करके अंगड़ाई लेते हैं। मतलब नींद में भी पूरी कॉपी चल रही है! 😆">
-               Whatever else he might have inherited from anyone, when it comes to sleeping, my son is exactly like his mother! Just look at them—sleeping in the exact same pose. And it's not just sleeping; even when they wake up, they both stretch their hands up in the exact same way. It's like seeing a copy-paste in real life! 😆
-            </p>
-            <img src="img48.jpg" alt="Mother and Son Sleeping Same Way" class="memory-photo">
-        </div>
-    </div>
-
-    <div class="container right">
-        <div class="content">
-            <span class="date">01/01/2026</span>
-            <h2 class="translatable" data-en="New Year, New Tantrums" data-hi="न्यू ईयर: हंसी, गुस्सा और पापा की कॉपी">New Year, New Tantrums</h2>
-            <p class="translatable" 
-               data-en="Here is our New Year photo! When he is in a playful mood like this, everything is perfect. But oh boy... if he gets angry or starts crying, he literally brings the whole house down! He screams so loud that everyone goes into panic mode. I guess he really DID take after his father, right? That temper is definitely my gene! 🤪" 
-               data-hi="ये है हमारे न्यू ईयर की फोटो! जब जनाब खेलने के मूड में होते हैं (जैसे अभी हैं), तब तो सब 'ऑल इज़ वेल' रहता है। लेकिन अगर गलती से भी गुस्सा आ जाए या रोना शुरू कर दें... ओ भाई साहब! पूरा घर सर पे उठा लेते हैं। इतनी तेज़ आवाज़ कि पूछो मत। सही कहा ना? आखिर गुस्सा और तेवर भी तो अपने बाप पे ही गया है! 🤪">
-               Here is our New Year photo! When he is in a playful mood like this, everything is perfect. But oh boy... if he gets angry or starts crying, he literally brings the whole house down! He screams so loud that everyone goes into panic mode. I guess he really DID take after his father, right? That temper is definitely my gene! 🤪
-            </p>
-            <img src="img49.jpg" alt="Daksh New Year Mood" class="memory-photo">
-        </div>
-    </div>
-
-</div>
-
-<footer>
-    <p class="translatable" 
-       data-en="Coded with ❤️ by your Techy Husband" 
-       data-hi="❤️ के साथ कोडिंग की है तुम्हारे स्वामी ने">
-       Coded with ❤️ by your Techy Husband
-    </p>
-</footer>
-
-<script>
-    // --- TRANSLATION LOGIC ---
-    let currentLang = 'en';
-
-    function toggleLanguage() {
-        const elements = document.querySelectorAll('.translatable');
-        const btn = document.querySelector('.lang-btn');
-
-        if (currentLang === 'en') {
-            // Switch to Hindi
-            currentLang = 'hi';
-            btn.textContent = 'Read in English';
-            elements.forEach(el => {
-                if(el.getAttribute('data-hi')) {
-                   el.innerText = el.getAttribute('data-hi');
-                }
-            });
-        } else {
-            // Switch back to English
-            currentLang = 'en';
-            btn.textContent = 'हिंदी में पढ़ें';
-            elements.forEach(el => {
-                if(el.getAttribute('data-en')) {
-                   el.innerText = el.getAttribute('data-en');
-                }
-            });
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Memories</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fff8fa;
+      --surface: #ffffff;
+      --text: #24171c;
+      --muted: #6e555e;
+      --accent: #c92a54;
+      --border: #f1d5de;
     }
 
-    // --- SCROLL ANIMATION LOGIC ---
-    const containers = document.querySelectorAll('.container');
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('show');
-            }
-        });
-    }, { threshold: 0.15 });
-    
-    containers.forEach(container => observer.observe(container));
-</script>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181014;
+        --surface: #24181e;
+        --text: #fceef2;
+        --muted: #c9aeb7;
+        --accent: #ff5c8a;
+        --border: #3d2831;
+      }
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    header p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 3rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .memory-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: 320px;
+    }
+
+    .memory-card.is-hero {
+      content-visibility: visible;
+    }
+
+    .memory-card img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .memory-card__body {
+      padding: 0.75rem 0.9rem;
+    }
+
+    .memory-card__title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .memory-card__meta {
+      margin: 0.25rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .error-banner {
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="gallery-title">Valentine Memories</h1>
+    <p id="gallery-subtitle">Curated photo and milestone memories</p>
+  </header>
+
+  <main>
+    <div id="status-area" role="status" aria-live="polite"></div>
+    <section id="memory-grid" class="gallery-grid" aria-label="Memory gallery"></section>
+  </main>
+
+  <script type="module">
+    const DEFAULT_ITEMS = Array.from({ length: 49 }, (_, idx) => {
+      const n = idx + 1;
+      const ext = [3, 15, 16, 23, 37, 38, 45].includes(n)
+        ? 'png'
+        : [4, 6, 10, 11, 12, 13, 14, 19, 30].includes(n)
+          ? 'JPG'
+          : n === 18
+            ? 'PNG'
+            : 'jpg';
+      return {
+        id: `img-${n}`,
+        src: `img${n}.${ext}`,
+        alt: `Memory photograph ${n}`,
+        caption: `Memory #${n}`
+      };
+    });
+
+    DEFAULT_ITEMS.push({
+      id: 'karwachauth',
+      src: 'karwachauth.jpg',
+      alt: 'Karwachauth celebration memory',
+      caption: 'Karwachauth'
+    });
+
+    const gridEl = document.getElementById('memory-grid');
+    const statusEl = document.getElementById('status-area');
+
+    async function yieldToMainThread() {
+      if (typeof globalThis.scheduler?.yield === 'function') {
+        await globalThis.scheduler.yield();
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    }
+
+    function renderError(code, message) {
+      statusEl.textContent = '';
+      const banner = document.createElement('div');
+      banner.className = 'error-banner';
+      const title = document.createElement('strong');
+      title.textContent = code;
+      const body = document.createElement('p');
+      body.textContent = message;
+      banner.append(title, body);
+      statusEl.appendChild(banner);
+    }
+
+    function createCardElement(item, index) {
+      const isHero = index === 0;
+      const article = document.createElement('article');
+      article.className = isHero ? 'memory-card is-hero' : 'memory-card';
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.alt;
+      img.width = 480;
+      img.height = 480;
+      img.loading = isHero ? 'eager' : 'lazy';
+      img.decoding = isHero ? 'sync' : 'async';
+      if (isHero) {
+        img.fetchPriority = 'high';
+      }
+
+      img.addEventListener('error', () => {
+        article.dataset.loadState = 'error';
+      }, { once: true });
+
+      const body = document.createElement('div');
+      body.className = 'memory-card__body';
+
+      const heading = document.createElement('h2');
+      heading.className = 'memory-card__title';
+      heading.textContent = item.caption || item.alt;
+
+      const meta = document.createElement('p');
+      meta.className = 'memory-card__meta';
+      meta.textContent = item.src;
+
+      body.append(heading, meta);
+      article.append(img, body);
+      return article;
+    }
+
+    async function renderGallery(items) {
+      if (!Array.isArray(items) || items.length === 0) {
+        renderError('EMPTY_MANIFEST', 'No valid media items were found to display.');
+        return;
+      }
+
+      gridEl.textContent = '';
+      const chunkSize = 12;
+
+      for (let start = 0; start < items.length; start += chunkSize) {
+        const fragment = document.createDocumentFragment();
+        const end = Math.min(start + chunkSize, items.length);
+        for (let i = start; i < end; i += 1) {
+          fragment.appendChild(createCardElement(items[i], i));
+        }
+        gridEl.appendChild(fragment);
+        if (end < items.length) {
+          await yieldToMainThread();
+        }
+      }
+    }
+
+    renderGallery(DEFAULT_ITEMS).catch(() => {
+      renderError('RENDER_FAILED', 'Unable to render gallery memories.');
+    });
+  </script>
 </body>
 </html>
